@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hutton Strata Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:       #ffffff;
+      --bg:          #fbfbfd;
+      --text:        #1d1d1f;
+      --text-soft:   #6e6e73;
+      --text-xsoft:  #a1a1a6;
+      --blue:        #0071e3;
+      --blue-hover:  #0077ed;
+      --blue-light:  #e8f0fd;
+      --border:      rgba(0,0,0,0.08);
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:   0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-lg:   0 12px 48px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+      --radius:      18px;
+      --nav-h:       52px;
+      --serif:       'PT Serif', Georgia, serif;
+      --sans:        -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --transition:  0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: rgba(255,255,255,0.82);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      transition: background var(--transition);
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-soft);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-cta:hover { color: var(--blue-hover); }
+
+    /* ── HERO ───────────────────────────────────────────────────────── */
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 40px) 24px 80px;
+    }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.7s 0.18s forwards;
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 56px;
+      max-width: 480px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.7s 0.26s forwards;
+    }
+
+    /* ── SEARCH BUBBLE ─────────────────────────────────────────────── */
+    .search-wrap {
+      width: 100%;
+      max-width: 660px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.7s 0.36s forwards;
+    }
+
+    .search-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      padding: 6px 6px 6px 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .search-card:focus-within {
+      box-shadow: 0 0 0 4px rgba(0,113,227,0.14), var(--shadow-lg);
+      border-color: rgba(0,113,227,0.3);
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--text-xsoft);
+      transition: color var(--transition);
+    }
+    .search-card:focus-within .search-icon { color: var(--blue); }
+
+    #search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 16px;
+      color: var(--text);
+      padding: 14px 0;
+      caret-color: var(--blue);
+    }
+
+    #search-input::placeholder { color: var(--text-xsoft); }
+
+    .search-btn {
+      flex-shrink: 0;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      padding: 12px 22px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--blue-hover); transform: scale(1.02); }
+    .search-btn:active { transform: scale(0.98); }
+
+    /* ── RESPONSE AREA ─────────────────────────────────────────────── */
+    #response-area {
+      width: 100%;
+      max-width: 660px;
+      margin-top: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none;
+    }
+
+    #response-area.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .response-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 24px 28px;
+    }
+
+    .response-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    #response-text {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .typing-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--text-xsoft);
+      border-radius: 50%;
+      margin: 0 2px;
+      animation: blink 1.2s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ── HINT CHIPS ─────────────────────────────────────────────────── */
+    .hint-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.48s forwards;
+    }
+
+    .chip {
+      font-size: 13px;
+      color: var(--text-soft);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+    .chip:hover {
+      color: var(--blue);
+      border-color: rgba(0,113,227,0.25);
+      background: var(--blue-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────── */
+    footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.82);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--text-xsoft);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-xsoft);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.2; }
+      40% { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .search-btn { padding: 12px 16px; font-size: 13px; }
+      .hint-chips { gap: 6px; }
+      .chip { font-size: 12px; padding: 6px 13px; }
+      footer { padding: 12px 16px; }
+      .footer-links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="/">Hutton</a>
+    <ul class="nav-links">
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Properties</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#">Owner Portal →</a>
+  </nav>
+
+  <!-- HERO -->
+  <main>
+    <p class="eyebrow">Strata Management · Victoria, BC</p>
+
+    <h1 class="hero-title">Hutton</h1>
+
+    <p class="hero-sub">Expert strata management, simplified.</p>
+
+    <!-- AI SEARCH BUBBLE -->
+    <div class="search-wrap">
+      <div class="search-card">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="8.5" cy="8.5" r="5.5"/>
+          <line x1="13" y1="13" x2="18" y2="18"/>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Ask Hutton anything about your strata…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="search-btn" onclick="handleSearch()">Ask AI</button>
+      </div>
+
+      <!-- RESPONSE -->
+      <div id="response-area">
+        <div class="response-card">
+          <p class="response-label">Hutton AI</p>
+          <p id="response-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HINT CHIPS -->
+    <div class="hint-chips">
+      <span class="chip" onclick="fillQuery('How do I submit a bylaw complaint?')">Bylaw complaint</span>
+      <span class="chip" onclick="fillQuery('What are the strata fee payment options?')">Strata fees</span>
+      <span class="chip" onclick="fillQuery('How do I request a patio alteration?')">Patio alteration</span>
+      <span class="chip" onclick="fillQuery('Who do I contact for an emergency repair?')">Emergency repair</span>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-text">© 2026 Hutton Strata Management · Victoria, BC</span>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────────
+    // HUTTON AI — URL PLUGIN ARCHITECTURE
+    // To connect a live AI endpoint, set `endpoint` and `apiKey` below,
+    // then replace the `handler` function body with your API call.
+    // ─────────────────────────────────────────────────────────────────
+    const HUTTON_AI = {
+      endpoint: "",        // e.g. "https://your-api.railway.app/ask"
+      apiKey:   "",        // your API key
+      model:    "",        // e.g. "gpt-4o" or custom model ID
+
+      // Replace this handler with your real API call once endpoint is set
+      handler: async function(query) {
+        if (this.endpoint) {
+          const res = await fetch(this.endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(this.apiKey ? { "Authorization": `Bearer ${this.apiKey}` } : {})
+            },
+            body: JSON.stringify({ query, model: this.model })
+          });
+          const data = await res.json();
+          return data.answer ?? data.response ?? data.text ?? JSON.stringify(data);
+        }
+        // Placeholder response — remove once endpoint is connected
+        return "Thank you for your question about \"" + query + "\". "
+          + "This AI is ready to connect — add your endpoint URL in the HUTTON_AI config "
+          + "inside index.html to go live.";
+      }
+    };
+
+    // ─────────────────────────────────────────────────────────────────
+
+    function fillQuery(text) {
+      const input = document.getElementById("search-input");
+      input.value = text;
+      input.focus();
+    }
+
+    async function handleSearch() {
+      const input  = document.getElementById("search-input");
+      const area   = document.getElementById("response-area");
+      const output = document.getElementById("response-text");
+      const query  = input.value.trim();
+      if (!query) { input.focus(); return; }
+
+      // Show typing indicator
+      area.classList.add("visible");
+      output.innerHTML = '<span class="typing-dot"></span>'
+                       + '<span class="typing-dot"></span>'
+                       + '<span class="typing-dot"></span>';
+
+      try {
+        const answer = await HUTTON_AI.handler(query);
+        output.textContent = answer;
+      } catch (err) {
+        output.textContent = "Something went wrong. Please try again.";
+        console.error(err);
+      }
+    }
+
+    // Enter key support
+    document.getElementById("search-input")
+      .addEventListener("keydown", e => { if (e.key === "Enter") handleSearch(); });
+  </script>
+</body>
+</html>

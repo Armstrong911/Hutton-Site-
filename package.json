@@ -1,0 +1,16 @@
+{
+  "name": "hutton-website",
+  "version": "1.0.0",
+  "description": "Hutton Strata Management — AI-powered property portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev":   "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["strata", "property management", "victoria", "bc"],
+  "author": "Hutton Strata Management",
+  "license": "UNLICENSED"
+}
